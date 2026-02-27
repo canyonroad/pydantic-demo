@@ -1,0 +1,2 @@
+Hello from the sample file!
+This is safe to read.

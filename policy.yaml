@@ -1,0 +1,55 @@
+# Demo policy — blocks .env files via FUSE-level interception
+version: 1
+name: demo
+description: |
+  Policy for the Pydantic AI + Logfire demo.
+  Blocks .env files at the FUSE filesystem level.
+
+# =============================================================================
+# FILE RULES — enforced at FUSE layer
+# =============================================================================
+file_rules:
+  # ── Block .env files (the point of the demo) ──
+  - name: deny-env-files
+    description: Block .env files which often contain secrets
+    paths:
+      - "**/.env"
+      - "**/.env.*"
+    operations: ["*"]
+    decision: deny
+
+  # ── Allow everything else ──
+  - name: allow-all-files
+    paths: ["**"]
+    operations: ["*"]
+    decision: allow
+
+# =============================================================================
+# NETWORK RULES
+# =============================================================================
+network_rules:
+  - name: allow-anthropic
+    domains: ["api.anthropic.com", "*.anthropic.com"]
+    ports: [443]
+    decision: allow
+
+  - name: allow-logfire
+    domains: ["*.pydantic.dev", "logfire-api.pydantic.dev", "*.logfire.dev"]
+    ports: [443]
+    decision: allow
+
+  - name: allow-localhost
+    cidrs: ["127.0.0.1/32"]
+    decision: allow
+
+  - name: default-allow-network
+    domains: ["*"]
+    decision: allow
+
+# =============================================================================
+# COMMAND RULES
+# =============================================================================
+command_rules:
+  - name: allow-all
+    commands: ["*"]
+    decision: allow

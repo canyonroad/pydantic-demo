@@ -1,0 +1,82 @@
+# agentsh server config for the pydantic-ai demo
+server:
+  http:
+    addr: "127.0.0.1:18080"
+
+logging:
+  level: "warn"
+  format: "text"
+
+sessions:
+  base_dir: "/var/lib/agentsh/sessions"
+
+# ── Sandbox: FUSE ───────────────────────────────────────────────────────
+sandbox:
+  enabled: true
+  allow_degraded: true
+
+  # FUSE filesystem interception — intercepts file I/O at the VFS level
+  fuse:
+    enabled: true
+    deferred: true
+    deferred_marker_file: "/dev/fuse"
+    audit:
+      enabled: true
+      mode: "soft_delete"
+      trash_path: "/home/demo/.agentsh_trash"
+
+  # Landlock — disabled for container compatibility
+  landlock:
+    enabled: false
+
+  # Network interception
+  network:
+    enabled: true
+    intercept_mode: "all"
+    proxy_listen_addr: "127.0.0.1:0"
+
+  # Env injection — operator-controlled vars bypass env filtering
+  env_inject:
+    AGENTSH_SERVER: "http://127.0.0.1:18080"
+    AGENTSH_NO_AUTO: "1"
+    ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY}"
+    LOGFIRE_TOKEN: "${LOGFIRE_TOKEN}"
+
+  limits:
+    max_memory_mb: 2048
+    max_cpu_percent: 100
+    max_processes: 256
+
+# ── Policies ────────────────────────────────────────────────────────────
+policies:
+  dir: "/etc/agentsh/policies"
+  default: "demo"
+  detect_project_root: true
+
+# ── Audit + OpenTelemetry export to Logfire ─────────────────────────────
+audit:
+  enabled: true
+  format: "jsonl"
+  storage:
+    sqlite_path: "/var/lib/agentsh/events.db"
+  # Send agentsh events (file blocks, command exec, network) to Logfire
+  otel:
+    enabled: true
+    endpoint: "logfire-us.pydantic.dev"
+    protocol: "http"
+    timeout: "10s"
+    tls:
+      enabled: true
+      insecure: false
+    headers:
+      Authorization: "Bearer ${LOGFIRE_TOKEN}"
+    filter:
+      exclude_types: ["file_stat"]
+    signals:
+      logs: true
+      spans: true
+    resource:
+      service_name: "agentsh"
+
+development:
+  disable_auth: true
