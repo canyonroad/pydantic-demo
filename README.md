@@ -79,7 +79,7 @@ Blocked operations appear with `level=ERROR` and carry attributes like `canyonro
 
 ### Live trace
 
-<iframe src="https://logfire-us.pydantic.dev/public-trace/3baa032c-a797-4d4d-93e5-1db147f0c464?spanId=baf29b39ffd376c8" width="100%" height="600px" frameborder="0"></iframe>
+[View the full trace in Logfire](https://logfire-us.pydantic.dev/public-trace/3baa032c-a797-4d4d-93e5-1db147f0c464?spanId=baf29b39ffd376c8) — shows the agent run with tool calls, FUSE events, and the blocked `.env` access all correlated in a single trace.
 
 ### Configuration
 
