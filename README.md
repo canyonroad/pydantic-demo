@@ -146,7 +146,7 @@ The `--cap-add SYS_ADMIN` and `--device /dev/fuse` flags are required for agents
 ├── entrypoint.sh        # Container startup: agentsh server → session → agent
 ├── policy.yaml          # agentsh policy: block .env, allow everything else
 ├── server-config.yaml   # agentsh server config with OTEL → Logfire export
-├── Dockerfile           # Ubuntu 22.04 + agentsh v0.12.0 + Python deps
+├── Dockerfile           # Ubuntu 22.04 + agentsh v0.18.3 + Python deps
 ├── sample.txt           # Safe file the agent can read
 └── .env                 # Secrets file that agentsh blocks (not committed)
 ```

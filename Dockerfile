@@ -9,7 +9,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # ── Install agentsh from release tarball ─────────────────────────────────
-ARG AGENTSH_VERSION=v0.12.0
+ARG AGENTSH_VERSION=v0.18.3
 RUN set -eux; \
     ver="${AGENTSH_VERSION#v}"; \
     url="https://github.com/canyonroad/agentsh/releases/download/${AGENTSH_VERSION}/agentsh_${ver}_linux_amd64.tar.gz"; \
